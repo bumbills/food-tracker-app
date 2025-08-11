@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Food Tracker</title>
+  <style>
+    body { font-family: Arial; margin: 20px; max-width: 600px; }
+    select, button, input { margin: 10px 0; padding: 5px; width: 100%; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    #totals, #goals { margin-top: 20px; font-weight: bold; }
+    .section { margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+  <h2>🥗 Daily Food Tracker</h2>
+
+  <div class="section">
+    <label for="mealType">Meal Type</label>
+    <select id="mealType">
+      <option value="Breakfast">Breakfast</option>
+      <option value="Lunch">Lunch</option>
+      <option value="Dinner">Dinner</option>
+      <option value="Snack">Snack</option>
+    </select>
+
+    <label for="foodSelect">Select Food</label>
+    <select id="foodSelect">
+      <option value="">-- Choose a food --</option>
+      <option value="Lentils">Lentils (1 cup)</option>
+      <option value="Chicken">Chicken Breast (6 oz)</option>
+      <option value="Broccoli">Broccoli (1 cup)</option>
+      <option value="Quinoa">Quinoa (1 cup)</option>
+      <option value="Apple">Apple (1 medium)</option>
+      <option value="Chia">Chia Seeds (2 tbsp)</option>
+      <!-- Add more items here -->
+    </select>
+
+    <button onclick="addFood()">Add to Meal</button>
+  </div>
+
+  <div class="section">
+    <table id="mealTable">
+      <thead>
+        <tr>
+          <th>Meal</th>
+          <th>Food</th>
+          <th>Calories</th>
+          <th>Protein (g)</th>
+          <th>Fiber (g)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div id="totals">Total: 0 Calories, 0g Protein, 0g Fiber</div>
+
+  <div id="goals">
+    🎯 Goal: 2000 Calories, 150g Protein, 30g Fiber
+  </div>
+
+  <button onclick="resetDay()">🔄 Reset Day</button>
+
+  <script>
+    const foodData = {
+      Lentils: { calories: 230, protein: 18, fiber: 15.6 },
+      Chicken: { calories: 280, protein: 52, fiber: 0 },
+      Broccoli: { calories: 55, protein: 4.5, fiber: 5.1 },
+      Quinoa: { calories: 222, protein: 8, fiber: 5.2 },
+      Apple: { calories: 95, protein: 0.5, fiber: 4.4 },
+      Chia: { calories: 138, protein: 5, fiber: 10 }
+      // Add more items here
+    };
+
+    let totalCalories = 0, totalProtein = 0, totalFiber = 0;
+
+    function addFood() {
+      const food = document.getElementById("foodSelect").value;
+      const meal = document.getElementById("mealType").value;
+      if (!food) return;
+
+      const { calories, protein, fiber } = foodData[food];
+      const table = document.getElementById("mealTable").getElementsByTagName("tbody")[0];
+      const row = table.insertRow();
+      row.insertCell(0).innerText = meal;
+      row.insertCell(1).innerText = food;
+      row.insertCell(2).innerText = calories;
+      row.insertCell(3).innerText = protein;
+      row.insertCell(4).innerText = fiber;
+
+      totalCalories += calories;
+      totalProtein += protein;
+      totalFiber += fiber;
+
+      document.getElementById("totals").innerText =
+        `Total: ${totalCalories} Calories, ${totalProtein}g Protein, ${totalFiber}g Fiber`;
+    }
+
+    function resetDay() {
+      document.getElementById("mealTable").getElementsByTagName("tbody")[0].innerHTML = "";
+      totalCalories = 0;
+      totalProtein = 0;
+      totalFiber = 0;
+      document.getElementById("totals").innerText =
+        `Total: 0 Calories, 0g Protein, 0g Fiber`;
+    }
+  </script>
+
+</body>
+</html>
